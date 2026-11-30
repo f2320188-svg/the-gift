@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>25 December — For Stephanie</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Lora, and Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & STRICT SOLID PALETTE (100% OPAQUE — NO TRANSPARENCY)
+       ===================================================================== */
+    :root {
+      --bg-blush-paper: #FDF4F5;
+      --card-ivory: #FAF6F0;
+      --card-dusty-blush: #EFE5DC;
+      --text-plum: #3D1E26;
+      --text-plum-soft: #66414B;
+      --btn-rose: #B87D7B;
+      --btn-rose-hover: #A26765;
+      --gold-accent: #C5A059;
+      --gold-hairline: #DFC9A1;
+      --paper-dot-1: #F3DFE2;
+      --paper-dot-2: #EFE1E4;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-blush-paper);
+      /* Subtle 100% opaque stationery paper-grain pattern */
+      background-image:
+        radial-gradient(var(--paper-dot-1) 0.85px, transparent 0.85px),
+        radial-gradient(var(--paper-dot-2) 0.75px, var(--bg-blush-paper) 0.75px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      color: var(--text-plum);
+      font-family: 'Lora', Georgia, "Times New Roman", serif;
+      line-height: 1.85;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Cormorant Garamond', Palatino, Georgia, serif;
+    }
+
+    .font-prose {
+      font-family: 'Lora', Georgia, "Times New Roman", serif;
+    }
+
+    .font-arabic {
+      font-family: 'Amiri', "Traditional Arabic", Georgia, serif;
+    }
+
+    /* =====================================================================
+       2. LAYOUT SHELL & EDITORIAL IVORY STATIONERY CARDS
+       ===================================================================== */
+    .main-container {
+      width: 100%;
+      max-width: 740px;
+      padding: 28px 16px 32px;
+      margin: 0 auto;
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .stationery-outer {
+      width: 100%;
+      background-color: var(--card-ivory);
+      border: 1px solid var(--gold-accent);
+      border-radius: 6px;
+      padding: 12px;
+      box-shadow: 0 10px 28px #EDD9DC;
+    }
+
+    .stationery-inner {
+      width: 100%;
+      background-color: var(--card-ivory);
+      border: 1px solid var(--gold-hairline);
+      border-radius: 4px;
+      padding: 36px 22px;
+    }
+
+    @media (min-width: 640px) {
+      .main-container {
+        padding: 44px 24px 40px;
+      }
+
+      .stationery-outer {
+        padding: 16px;
+      }
+
+      .stationery-inner {
+        padding: 54px 50px;
+      }
+    }
+
+    /* =====================================================================
+       3. STAGE VISIBILITY (ROCK-SOLID DISPLAY SWITCHING)
+       ===================================================================== */
+    .stage-view {
+      display: none;
+      width: 100%;
+    }
+
+    .stage-view.is-active {
+      display: block;
+      animation: softAppear 0.5s ease-out;
+    }
+
+    @keyframes softAppear {
+      from {
+        opacity: 0.2;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =====================================================================
+       4. ORNAMENTS, DIVIDERS & TYPOGRAPHY DETAILS
+       ===================================================================== */
+    .star-ornament {
+      color: var(--gold-accent);
+      font-size: 13px;
+      letter-spacing: 0.28em;
+      text-align: center;
+      user-select: none;
+    }
+
+    .gold-rule {
+      width: 48px;
+      height: 1px;
+      background-color: var(--gold-accent);
+      margin: 18px auto;
+    }
+
+    .cover-date {
+      margin: 0;
+      font-size: 13px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+      font-weight: 500;
+    }
+
+    .cover-title {
+      margin: 0 0 14px;
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1.18;
+      color: var(--text-plum);
+    }
+
+    @media (min-width: 640px) {
+      .cover-title {
+        font-size: 52px;
+      }
+    }
+
+    .cover-subtitle {
+      margin: 0 auto 34px;
+      max-width: 430px;
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1.6;
+      color: var(--text-plum-soft);
+    }
+
+    /* =====================================================================
+       5. SOLID DUSTY ROSE BUTTONS & SUBTLE LINKS
+       ===================================================================== */
+    .btn-primary-rose {
+      display: inline-block;
+      background-color: var(--btn-rose);
+      color: var(--card-ivory);
+      border: 1px solid var(--btn-rose);
+      border-radius: 4px;
+      padding: 14px 30px;
+      min-height: 46px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .btn-primary-rose:hover,
+    .btn-primary-rose:focus-visible {
+      background-color: var(--btn-rose-hover);
+      border-color: var(--btn-rose-hover);
+      outline: 2px solid var(--gold-accent);
+      outline-offset: 2px;
+    }
+
+    .btn-secondary-gold {
+      display: inline-block;
+      background-color: var(--card-ivory);
+      color: var(--text-plum);
+      border: 1px solid var(--gold-accent);
+      border-radius: 4px;
+      padding: 12px 24px;
+      min-height: 44px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.22s ease;
+    }
+
+    .btn-secondary-gold:hover,
+    .btn-secondary-gold:focus-visible {
+      background-color: var(--card-dusty-blush);
+      outline: 2px solid var(--gold-accent);
+      outline-offset: 2px;
+    }
+
+    .btn-text-subtle {
+      background: none;
+      border: none;
+      color: var(--text-plum-soft);
+      font-family: 'Lora', Georgia, serif;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      padding: 8px 10px;
+      min-height: 36px;
+    }
+
+    .btn-text-subtle:hover,
+    .btn-text-subtle:focus-visible {
+      color: var(--text-plum);
+    }
+
+    /* =====================================================================
+       6. SEQUENTIAL PARAGRAPHS & ARABIC CENTERPIECE
+       ===================================================================== */
+    .letter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .salutation-text {
+      margin: 0;
+      font-style: italic;
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--text-plum);
+    }
+
+    .para-item {
+      display: none;
+      margin: 0;
+      font-size: 16.5px;
+      line-height: 1.92;
+      color: var(--text-plum);
+      text-align: left;
+    }
+
+    @media (min-width: 640px) {
+      .para-item {
+        font-size: 17.5px;
+      }
+    }
+
+    .para-item.is-revealed {
+      display: block;
+      animation: softAppear 0.45s ease-out;
+    }
+
+    .para-divider {
+      display: none;
+      margin: 22px 0;
+    }
+
+    .para-divider.is-revealed {
+      display: block;
+    }
+
+    /* Solid Warm Dusty Blush Centerpiece Card (#EFE5DC) */
+    .arabic-highlight-box {
+      display: none;
+      margin: 28px 0;
+      padding: 26px 20px;
+      background-color: var(--card-dusty-blush);
+      border-top: 1px solid var(--gold-accent);
+      border-bottom: 1px solid var(--gold-accent);
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .arabic-highlight-box.is-revealed {
+      display: block;
+      animation: softAppear 0.5s ease-out;
+    }
+
+    .arabic-centerpiece-text {
+      margin: 8px 0;
+      font-size: 34px;
+      line-height: 1.5;
+      color: var(--text-plum);
+      font-weight: 400;
+    }
+
+    @media (min-width: 640px) {
+      .arabic-centerpiece-text {
+        font-size: 44px;
+      }
+    }
+
+    /* =====================================================================
+       7. SIGNATURE & GEOMETRIC BURGUNDY WAX SEAL
+       ===================================================================== */
+    .signature-and-seal {
+      display: none;
+      margin-top: 34px;
+      padding-top: 26px;
+      border-top: 1px solid var(--gold-hairline);
+    }
+
+    .signature-and-seal.is-revealed {
+      display: block;
+      animation: softAppear 0.5s ease-out;
+    }
+
+    .signature-block {
+      text-align: right;
+      margin-bottom: 34px;
+    }
+
+    .signature-warmly {
+      margin: 0;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--text-plum-soft);
+    }
+
+    .signature-sender {
+      margin: 2px 0 0;
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--text-plum);
+    }
+
+    .seal-prompt-area {
+      text-align: center;
+    }
+
+    .seal-prompt-label {
+      margin: 0 0 16px;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-plum-soft);
+    }
+
+    .wax-seal-btn {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background-color: var(--text-plum);
+      border: 2px solid var(--gold-accent);
+      color: var(--gold-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 8px 20px #E5CFD3;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .wax-seal-btn::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-accent);
+      pointer-events: none;
+    }
+
+    .wax-seal-btn:hover,
+    .wax-seal-btn:focus-visible {
+      background-color: #4E2731;
+      transform: scale(1.04);
+      outline: 2px solid var(--btn-rose);
+      outline-offset: 3px;
+    }
+
+    .wax-seal-monogram {
+      font-size: 36px;
+      line-height: 1;
+      font-weight: 500;
+      user-select: none;
+    }
+
+    /* =====================================================================
+       8. FINAL KEEPSAKE CARD
+       ===================================================================== */
+    .final-keepsake-panel {
+      margin: 26px auto 28px;
+      max-width: 480px;
+      padding: 24px 20px;
+      background-color: var(--card-dusty-blush);
+      border: 1px solid var(--gold-accent);
+      border-radius: 4px;
+    }
+
+    /* =====================================================================
+       9. DISCREET CUSTOMIZATION DRAWER & FOOTER
+       ===================================================================== */
+    .customize-drawer {
+      display: none;
+      margin-top: 22px;
+      background-color: var(--card-ivory);
+      border: 1px solid var(--gold-accent);
+      border-radius: 6px;
+      padding: 24px 20px;
+      box-shadow: 0 8px 24px #EDD9DC;
+    }
+
+    .customize-drawer.is-open {
+      display: block;
+      animation: softAppear 0.3s ease-out;
+    }
+
+    .drawer-fields {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .drawer-fields-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .drawer-label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-plum-soft);
+      margin-bottom: 6px;
+    }
+
+    .drawer-input {
+      width: 100%;
+      background-color: var(--bg-blush-paper);
+      color: var(--text-plum);
+      border: 1px solid var(--gold-hairline);
+      border-radius: 4px;
+      padding: 10px 12px;
+      min-height: 42px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 15px;
+    }
+
+    .drawer-input:focus {
+      outline: 2px solid var(--gold-accent);
+      outline-offset: 1px;
+      border-color: var(--btn-rose);
+    }
+
+    .drawer-message {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background-color: var(--card-dusty-blush);
+      border-left: 3px solid var(--gold-accent);
+      color: var(--text-plum);
+      font-size: 14px;
+      border-radius: 2px;
+    }
+
+    .drawer-message.is-visible {
+      display: block;
+    }
+
+    .page-footer {
+      width: 100%;
+      max-width: 740px;
+      padding: 0 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-plum-soft);
+    }
+  </style>
+</head>
+<body>
+  <main class="main-container">
+    <!-- ===================================================================
+         STAGE 1: COVER SCREEN
+         =================================================================== -->
+    <section id="stage-cover" class="stage-view is-active" aria-label="Envelope Cover">
+      <div class="stationery-outer">
+        <div class="stationery-inner" style="text-align: center;">
+          <div class="star-ornament" style="margin-bottom: 18px;">✦</div>
+
+          <p class="cover-date">25 December</p>
+
+          <div class="gold-rule"></div>
+
+          <h1 id="cover-heading" class="font-display cover-title">
+            For Stephanie
+          </h1>
+
+          <p id="cover-subtitle" class="font-display cover-subtitle">
+            A quiet note written for Stephanie
+          </p>
+
+          <div>
+            <button id="btn-open-envelope" type="button" class="btn-primary-rose">
+              Open the Envelope
+            </button>
+          </div>
+
+          <div class="star-ornament" style="margin-top: 34px;">✦</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STAGE 2: LETTER READING VIEW
+         =================================================================== -->
+    <section id="stage-letter" class="stage-view" aria-label="Personal Christmas Letter">
+      <div class="stationery-outer">
+        <article class="stationery-inner">
+          <div class="letter-header">
+            <p id="letter-salutation" class="font-display salutation-text">
+              Dear Stephanie,
+            </p>
+            <button id="btn-back-cover" type="button" class="btn-text-subtle">
+              Envelope
+            </button>
+          </div>
+
+          <!-- Paragraph 1 -->
+          <p id="para-1" class="para-item is-revealed">
+            Being a genuine human being and a friend in every sense of the word is something rare and different. I think some people don't realize the size of the beautiful mark they leave on others' lives, even when they don't mean to.
+          </p>
+
+          <!-- Paragraph 2 -->
+          <div id="div-1" class="star-ornament para-divider">✦</div>
+          <p id="para-2" class="para-item">
+            I know this is a simple gift, and perhaps it carries nothing extraordinary in its material value, but what makes it special to me is that it is for you, and that I chose for it to be yours. Things don't always gain their value from what is inside them, but sometimes from who we give them to, and the meaning we carry when we offer them.
+          </p>
+
+          <!-- Paragraph 3 -->
+          <div id="div-2" class="star-ornament para-divider">✦</div>
+          <p id="para-3" class="para-item">
+            Everyone has their own Christmas, yet I wanted this year to be a little different, and for this gift to be yours alone. Not for a grand reason or an exceptional occasion, but because I believe some people deserve to feel that their presence is noticed, that their kindness did not pass by unnoticed, and that someone truly appreciates them—even if they don't say it often.
+          </p>
+
+          <!-- Paragraph 4 -->
+          <div id="div-3" class="star-ornament para-divider">✦</div>
+          <p id="para-4" class="para-item">
+            Perhaps in your eyes I seem like just an ordinary person, carrying nothing different from anyone else, yet in a way I don't know how to describe, you made me wake up on certain days thinking of you, and of the way the people close to you see you. I wonder how those around you can grow so used to the presence of someone like you that they sometimes overlook the value of the treasure living among them. Haha.
+          </p>
+
+          <!-- ARABIC CENTERPIECE IN THE HEART OF THE LETTER -->
+          <div id="arabic-centerpiece-card" class="arabic-highlight-box">
+            <div class="star-ornament" style="font-size: 11px;">✦</div>
+            <p id="arabic-phrase-display" lang="ar" dir="rtl" class="font-arabic arabic-centerpiece-text">
+              انت انسان حقيقي
+            </p>
+            <div class="star-ornament" style="font-size: 11px;">✦</div>
+          </div>
+
+          <!-- Paragraph 5 -->
+          <div id="div-4" class="star-ornament para-divider">✦</div>
+          <p id="para-5" class="para-item">
+            I wish you could see yourself from the perspective of some of the people who quietly appreciate you; perhaps then you would understand that your presence is not as ordinary as you think, and that you leave a far greater impact than you imagine.
+          </p>
+
+          <!-- Paragraph 6 -->
+          <div id="div-5" class="star-ornament para-divider">✦</div>
+          <p id="para-6" class="para-item">
+            I don't want this gift to be merely something you keep and then forget; rather, I hope it reminds you, even for a moment, that there are people grateful for your existence, and that some connections don't need endless words or constant meetings to be sincere and deep.
+          </p>
+
+          <!-- Paragraph 7 -->
+          <div id="div-6" class="star-ornament para-divider">✦</div>
+          <p id="para-7" class="para-item">
+            Thank you for being just as you are, for the conversations and the small moments whose value you may not have noticed, yet they meant so much to me. Thank you for every time you were simply yourself, for every lovely feeling you left behind without even trying, and for every moment you made the days lighter and more beautiful in an effortless way.
+          </p>
+
+          <!-- Paragraph 8 -->
+          <div id="div-7" class="star-ornament para-divider">✦</div>
+          <p id="para-8" class="para-item">
+            I may not have enough words to describe my gratitude, but I wanted you to know that I truly value your presence, and that I am glad our paths crossed in this life.
+          </p>
+
+          <!-- Paragraph 9 -->
+          <div id="div-8" class="star-ornament para-divider">✦</div>
+          <p id="para-9" class="para-item">
+            I wish you days that resemble your heart, that you find as much kindness from life as you give to others, and that you never forget you are someone worthy of appreciation and affection—even on the days you don't feel that way.
+          </p>
+
+          <!-- Reading Controls -->
+          <div id="reading-controls" style="margin-top: 34px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;">
+            <button id="btn-continue-reading" type="button" class="btn-primary-rose">
+              Continue Reading
+            </button>
+            <button id="btn-read-all" type="button" class="btn-text-subtle">
+              Read Entire Letter at Once
+            </button>
+          </div>
+
+          <!-- Signature & Geometric Burgundy Wax Seal -->
+          <div id="signature-seal-section" class="signature-and-seal">
+            <div class="signature-block">
+              <p class="font-display signature-warmly">Warmly,</p>
+              <p id="letter-sender-signature" class="font-display signature-sender">Saisin</p>
+            </div>
+
+            <div class="seal-prompt-area">
+              <p class="seal-prompt-label">Tap the seal to open your Christmas keepsake</p>
+              <button id="btn-wax-seal" type="button" class="wax-seal-btn" aria-label="Open Final Christmas Wish">
+                <span id="seal-monogram-letter" class="font-display wax-seal-monogram">S</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STAGE 3: FINAL WISH REVEAL
+         =================================================================== -->
+    <section id="stage-wish" class="stage-view" aria-label="Final Christmas Wish">
+      <div class="stationery-outer">
+        <div class="stationery-inner" style="text-align: center;">
+          <div class="star-ornament" style="margin-bottom: 22px;">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+          <div style="margin-bottom: 22px;">
+            <div class="wax-seal-btn" style="cursor: default;" aria-hidden="true">
+              <span id="final-seal-monogram" class="font-display wax-seal-monogram">S</span>
+            </div>
+          </div>
+
+          <p class="cover-date" style="margin-bottom: 10px;">25 December</p>
+
+          <div class="final-keepsake-panel">
+            <h2 id="final-wish-title" class="font-display" style="margin: 0 0 10px; font-size: 36px; font-weight: 500; line-height: 1.22; color: var(--text-plum);">
+              Merry Christmas, Stephanie
+            </h2>
+            <p id="final-wish-subtitle" class="font-display" style="margin: 0; font-style: italic; font-size: 22px; color: var(--text-plum-soft);">
+              With gratitude, from Saisin
+            </p>
+          </div>
+
+          <div class="gold-rule"></div>
+
+          <div style="margin-top: 24px;">
+            <button id="btn-read-again" type="button" class="btn-secondary-gold">
+              Read Letter Again
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         DISCREET CUSTOMIZATION DRAWER
+         =================================================================== -->
+    <section id="customize-drawer" class="customize-drawer" aria-label="Customize Letter">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+        <h3 class="font-display" style="margin: 0; font-size: 24px; font-weight: 500; color: var(--text-plum);">
+          Customize Details
+        </h3>
+        <button id="btn-close-drawer" type="button" class="btn-text-subtle">
+          Close
+        </button>
+      </div>
+
+      <form id="customize-form">
+        <div class="drawer-fields drawer-fields-row" style="margin-bottom: 14px;">
+          <div>
+            <label for="field-recipient" class="drawer-label">Recipient Name</label>
+            <input id="field-recipient" type="text" class="drawer-input" value="Stephanie" />
+          </div>
+          <div>
+            <label for="field-sender" class="drawer-label">Sender Name</label>
+            <input id="field-sender" type="text" class="drawer-input" value="Saisin" />
+          </div>
+        </div>
+
+        <div class="drawer-fields" style="margin-bottom: 18px;">
+          <div>
+            <label for="field-arabic" class="drawer-label">Arabic Centerpiece</label>
+            <input id="field-arabic" type="text" dir="rtl" class="drawer-input font-arabic" style="font-size: 20px;" value="انت انسان حقيقي" />
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button type="submit" class="btn-primary-rose" style="padding: 11px 22px;">
+            Save Changes
+          </button>
+          <button id="btn-reset-defaults" type="button" class="btn-secondary-gold">
+            Reset Default
+          </button>
+        </div>
+      </form>
+
+      <div id="drawer-feedback" class="drawer-message" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <span>25 December • Quiet Luxury Keepsake</span>
+    <button id="btn-toggle-customize" type="button" class="btn-text-subtle" style="padding: 4px 6px;">
+      Customize
+    </button>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===================================================================
+         STATE & DEFAULTS
+         =================================================================== */
+      const TOTAL_PARAGRAPHS = 9;
+      let revealedCount = 1;
+
+      const DEFAULTS = {
+        recipient: "Stephanie",
+        sender: "Saisin",
+        arabicPhrase: "انت انسان حقيقي"
+      };
+
+      const state = {
+        recipient: DEFAULTS.recipient,
+        sender: DEFAULTS.sender,
+        arabicPhrase: DEFAULTS.arabicPhrase
+      };
+
+      /* ===================================================================
+         DOM ELEMENTS
+         =================================================================== */
+      const stageCover = document.getElementById("stage-cover");
+      const stageLetter = document.getElementById("stage-letter");
+      const stageWish = document.getElementById("stage-wish");
+
+      const btnOpenEnvelope = document.getElementById("btn-open-envelope");
+      const btnBackCover = document.getElementById("btn-back-cover");
+      const btnContinueReading = document.getElementById("btn-continue-reading");
+      const btnReadAll = document.getElementById("btn-read-all");
+      const readingControls = document.getElementById("reading-controls");
+      const signatureSealSection = document.getElementById("signature-seal-section");
+      const btnWaxSeal = document.getElementById("btn-wax-seal");
+      const btnReadAgain = document.getElementById("btn-read-again");
+
+      const coverHeading = document.getElementById("cover-heading");
+      const coverSubtitle = document.getElementById("cover-subtitle");
+      const letterSalutation = document.getElementById("letter-salutation");
+      const arabicCenterpieceCard = document.getElementById("arabic-centerpiece-card");
+      const arabicPhraseDisplay = document.getElementById("arabic-phrase-display");
+      const letterSenderSignature = document.getElementById("letter-sender-signature");
+      const sealMonogramLetter = document.getElementById("seal-monogram-letter");
+      const finalSealMonogram = document.getElementById("final-seal-monogram");
+      const finalWishTitle = document.getElementById("final-wish-title");
+      const finalWishSubtitle = document.getElementById("final-wish-subtitle");
+
+      const customizeDrawer = document.getElementById("customize-drawer");
+      const btnToggleCustomize = document.getElementById("btn-toggle-customize");
+      const btnCloseDrawer = document.getElementById("btn-close-drawer");
+      const customizeForm = document.getElementById("customize-form");
+      const btnResetDefaults = document.getElementById("btn-reset-defaults");
+      const drawerFeedback = document.getElementById("drawer-feedback");
+
+      const fieldRecipient = document.getElementById("field-recipient");
+      const fieldSender = document.getElementById("field-sender");
+      const fieldArabic = document.getElementById("field-arabic");
+
+      /* ===================================================================
+         STAGE NAVIGATION
+         =================================================================== */
+      function activateStage(targetStage) {
+        [stageCover, stageLetter, stageWish].forEach(function (stage) {
+          stage.classList.remove("is-active");
+          stage.style.display = "none";
+        });
+
+        targetStage.style.display = "block";
+        targetStage.classList.add("is-active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ===================================================================
+         SEQUENTIAL LETTER REVEAL
+         =================================================================== */
+      function renderParagraphProgress(count) {
+        for (let i = 1; i <= TOTAL_PARAGRAPHS; i++) {
+          const para = document.getElementById("para-" + i);
+          if (para) {
+            if (i <= count) {
+              para.classList.add("is-revealed");
+              para.style.display = "block";
+            } else {
+              para.classList.remove("is-revealed");
+              para.style.display = "none";
+            }
+          }
+
+          if (i > 1) {
+            const divider = document.getElementById("div-" + (i - 1));
+            if (divider) {
+              if (i <= count) {
+                divider.classList.add("is-revealed");
+                divider.style.display = "block";
+              } else {
+                divider.classList.remove("is-revealed");
+                divider.style.display = "none";
+              }
+            }
+          }
+        }
+
+        // Reveal Arabic centerpiece right after Paragraph 4 (heart of the 9-paragraph letter)
+        if (count >= 4) {
+          arabicCenterpieceCard.classList.add("is-revealed");
+          arabicCenterpieceCard.style.display = "block";
+        } else {
+          arabicCenterpieceCard.classList.remove("is-revealed");
+          arabicCenterpieceCard.style.display = "none";
+        }
+
+        const isComplete = count >= TOTAL_PARAGRAPHS;
+        readingControls.style.display = isComplete ? "none" : "flex";
+
+        if (isComplete) {
+          signatureSealSection.classList.add("is-revealed");
+          signatureSealSection.style.display = "block";
+        } else {
+          signatureSealSection.classList.remove("is-revealed");
+          signatureSealSection.style.display = "none";
+        }
+      }
+
+      /* ===================================================================
+         CONTENT SYNCHRONIZATION
+         =================================================================== */
+      function syncContentToUI() {
+        const recipientName = state.recipient.trim() || DEFAULTS.recipient;
+        const senderName = state.sender.trim() || DEFAULTS.sender;
+        const arabicText = state.arabicPhrase.trim() || DEFAULTS.arabicPhrase;
+        const monogram = recipientName.charAt(0).toUpperCase() || "S";
+
+        document.title = "25 December — For " + recipientName;
+        coverHeading.textContent = "For " + recipientName;
+        coverSubtitle.textContent = "A quiet note written for " + recipientName;
+        letterSalutation.textContent = "Dear " + recipientName + ",";
+        arabicPhraseDisplay.textContent = arabicText;
+        letterSenderSignature.textContent = senderName;
+        sealMonogramLetter.textContent = monogram;
+        finalSealMonogram.textContent = monogram;
+        finalWishTitle.textContent = "Merry Christmas, " + recipientName;
+        finalWishSubtitle.textContent = "With gratitude, from " + senderName;
+      }
+
+      function setDrawerFeedback(text) {
+        drawerFeedback.textContent = text;
+        drawerFeedback.classList.add("is-visible");
+      }
+
+      function clearDrawerFeedback() {
+        drawerFeedback.textContent = "";
+        drawerFeedback.classList.remove("is-visible");
+      }
+
+      /* ===================================================================
+         EVENT LISTENERS
+         =================================================================== */
+      btnOpenEnvelope.addEventListener("click", function () {
+        revealedCount = 1;
+        renderParagraphProgress(revealedCount);
+        activateStage(stageLetter);
+      });
+
+      btnBackCover.addEventListener("click", function () {
+        activateStage(stageCover);
+      });
+
+      btnContinueReading.addEventListener("click", function () {
+        if (revealedCount < TOTAL_PARAGRAPHS) {
+          revealedCount += 1;
+          renderParagraphProgress(revealedCount);
+
+          const focusTarget = revealedCount === 4
+            ? arabicCenterpieceCard
+            : document.getElementById("para-" + revealedCount);
+
+          if (focusTarget) {
+            focusTarget.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        }
+      });
+
+      btnReadAll.addEventListener("click", function () {
+        revealedCount = TOTAL_PARAGRAPHS;
+        renderParagraphProgress(revealedCount);
+      });
+
+      btnWaxSeal.addEventListener("click", function () {
+        activateStage(stageWish);
+      });
+
+      btnReadAgain.addEventListener("click", function () {
+        revealedCount = 1;
+        renderParagraphProgress(revealedCount);
+        activateStage(stageLetter);
+      });
+
+      btnToggleCustomize.addEventListener("click", function () {
+        clearDrawerFeedback();
+        const isOpen = customizeDrawer.classList.contains("is-open");
+        if (isOpen) {
+          customizeDrawer.classList.remove("is-open");
+        } else {
+          fieldRecipient.value = state.recipient;
+          fieldSender.value = state.sender;
+          fieldArabic.value = state.arabicPhrase;
+          customizeDrawer.classList.add("is-open");
+          customizeDrawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+
+      btnCloseDrawer.addEventListener("click", function () {
+        customizeDrawer.classList.remove("is-open");
+        clearDrawerFeedback();
+      });
+
+      customizeForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        state.recipient = fieldRecipient.value.trim() || DEFAULTS.recipient;
+        state.sender = fieldSender.value.trim() || DEFAULTS.sender;
+        state.arabicPhrase = fieldArabic.value.trim() || DEFAULTS.arabicPhrase;
+
+        syncContentToUI();
+        setDrawerFeedback("Updated for " + state.recipient + " (from " + state.sender + ").");
+      });
+
+      btnResetDefaults.addEventListener("click", function () {
+        state.recipient = DEFAULTS.recipient;
+        state.sender = DEFAULTS.sender;
+        state.arabicPhrase = DEFAULTS.arabicPhrase;
+
+        fieldRecipient.value = DEFAULTS.recipient;
+        fieldSender.value = DEFAULTS.sender;
+        fieldArabic.value = DEFAULTS.arabicPhrase;
+
+        syncContentToUI();
+        setDrawerFeedback("Restored default details.");
+      });
+
+      /* ===================================================================
+         INITIALIZE
+         =================================================================== */
+      syncContentToUI();
+      renderParagraphProgress(revealedCount);
+    })();
+  </script>
+</body>
+</html>
